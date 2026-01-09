@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<!-- saved from url=(0091)file:///C:/Users/czy/Desktop/%E6%96%B0%E5%BB%BA%20%E6%96%87%E6%9C%AC%E6%96%87%E6%A1%A3.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海+南京七日赏梅之旅 - 互动攻略</title>
+    <script src="./上海+南京七日赏梅之旅 - 互动攻略_files/saved_resource"></script>
+    <script src="./上海+南京七日赏梅之旅 - 互动攻略_files/chart.js.下载"></script>
+    <link href="./上海+南京七日赏梅之旅 - 互动攻略_files/css2" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans SC', sans-serif; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 320px; 
+            max-height: 400px; 
+        }
+        /* Custom scrollbar for cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f5f4; }
+        ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+        
+        .tab-active { border-bottom: 2px solid #e11d48; color: #e11d48; font-weight: 600; }
+        .timeline-line {
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e5e7eb;
+            z-index: 0;
+        }
+    </style>
+    <!-- Chosen Palette: Warm Stone & Plum Blossom (Neutral background with Rose/Red accents for the floral theme) -->
+    <!-- Application Structure Plan: Dashboard layout. Top section provides trip overview and countdown. Middle section splits into tabs: 'Daily Itinerary' (Core flow), 'Essentials' (Weather/Packing), 'Budget' (Visual analysis), and 'Food' (Grid). This structure allows users to switch between planning the schedule and checking logistics easily without scrolling endlessly. -->
+    <!-- Visualization & Content Choices: 1. Budget Breakdown -> Goal: Inform -> Doughnut Chart -> Interaction: Hover for values -> Chart.js. 2. Temperature Trend -> Goal: Inform -> Line Chart -> Interaction: View daily range -> Chart.js. 3. Itinerary -> Goal: Change/Organize -> Interactive Accordion/Timeline -> Interaction: Click to expand details -> Vanilla JS. 4. Packing List -> Goal: Organize -> Interactive Checkboxes -> Vanilla JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.left-0{left:0px}.right-0{right:0px}.top-0{top:0px}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:0.25rem}.mt-12{margin-top:3rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-\[380px\]{height:380px}.max-h-80{max-height:20rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-full{width:100%}.max-w-5xl{max-width:64rem}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-8 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem * var(--tw-space-x-reverse));margin-left:calc(2rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-12 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-stone-100{--tw-border-opacity:1;border-color:rgb(245 245 244 / var(--tw-border-opacity, 1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.border-stone-700{--tw-border-opacity:1;border-color:rgb(68 64 60 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-stone-50{--tw-bg-opacity:1;background-color:rgb(250 250 249 / var(--tw-bg-opacity, 1))}.bg-stone-50\/50{background-color:rgb(250 250 249 / 0.5)}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-stone-800{--tw-gradient-from:#292524 var(--tw-gradient-from-position);--tw-gradient-to:rgb(41 37 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-stone-900{--tw-gradient-to:#1c1917 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pl-8{padding-left:2rem}.pr-2{padding-right:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-9xl{font-size:8rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61 / var(--tw-text-opacity, 1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36 / var(--tw-text-opacity, 1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-10{opacity:0.1}.opacity-50{opacity:0.5}.opacity-60{opacity:0.6}.opacity-75{opacity:0.75}.opacity-90{opacity:0.9}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-rose-200 *::selection{--tw-bg-opacity:1;background-color:rgb(254 205 211 / var(--tw-bg-opacity, 1))}.selection\:text-rose-900 *::selection{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.selection\:bg-rose-200::selection{--tw-bg-opacity:1;background-color:rgb(254 205 211 / var(--tw-bg-opacity, 1))}.selection\:text-rose-900::selection{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.hover\:border-rose-200:hover{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.hover\:bg-stone-50:hover{--tw-bg-opacity:1;background-color:rgb(250 250 249 / var(--tw-bg-opacity, 1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:ring-rose-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(244 63 94 / var(--tw-ring-opacity, 1))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:p-8{padding:2rem}.md\:pl-12{padding-left:3rem}}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🌸</span>
+                    <h1 class="text-xl font-bold tracking-tight text-stone-900">双城记：沪宁七日游</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="scrollToSection(&#39;overview&#39;)" class="hover:text-rose-600 transition-colors">概览</button>
+                    <button onclick="scrollToSection(&#39;itinerary&#39;)" class="hover:text-rose-600 transition-colors">行程</button>
+                    <button onclick="scrollToSection(&#39;essentials&#39;)" class="hover:text-rose-600 transition-colors">准备</button>
+                    <button onclick="scrollToSection(&#39;budget&#39;)" class="hover:text-rose-600 transition-colors">预算</button>
+                </div>
+                <button onclick="document.getElementById(&#39;mobile-menu&#39;).classList.toggle(&#39;hidden&#39;)" class="md:hidden text-2xl">☰</button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200 p-4 space-y-3 shadow-lg">
+            <button onclick="scrollToSection(&#39;overview&#39;)" class="block w-full text-left p-2 hover:bg-stone-50 rounded">概览</button>
+            <button onclick="scrollToSection(&#39;itinerary&#39;)" class="block w-full text-left p-2 hover:bg-stone-50 rounded">行程</button>
+            <button onclick="scrollToSection(&#39;essentials&#39;)" class="block w-full text-left p-2 hover:bg-stone-50 rounded">准备</button>
+            <button onclick="scrollToSection(&#39;budget&#39;)" class="block w-full text-left p-2 hover:bg-stone-50 rounded">预算</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Section 1: Hero & Overview -->
+        <section id="overview" class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in-up">
+            <div class="md:col-span-2 bg-white rounded-2xl shadow-sm p-6 border border-stone-100 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10 text-9xl pointer-events-none">✈️</div>
+                <h2 class="text-3xl font-bold text-stone-900 mb-2">冬末春初 · 赏梅之旅</h2>
+                <p class="text-lg text-stone-600 mb-6">深圳 ➔ 上海 ➔ 南京 ➔ 深圳</p>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-rose-50 p-4 rounded-xl border border-rose-100">
+                        <p class="text-xs font-semibold text-rose-500 uppercase tracking-wide">出发日期</p>
+                        <p class="text-xl font-bold text-stone-900">2026年2月13日</p>
+                        <p class="text-sm text-stone-500">周五 - 情人节前夕</p>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+                        <p class="text-xs font-semibold text-indigo-500 uppercase tracking-wide">返程日期</p>
+                        <p class="text-xl font-bold text-stone-900">2026年2月19日</p>
+                        <p class="text-sm text-stone-500">周四 - 满载而归</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm">🌃 外滩夜景</span>
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm">🎩 民国风情</span>
+                    <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-sm">🏮 秦淮灯会</span>
+                    <span class="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-sm border border-rose-200">🌺 梅花山赏梅</span>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-stone-800 to-stone-900 text-white rounded-2xl shadow-lg p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xl font-semibold opacity-90">当前状态</h3>
+                    <div class="mt-4 text-4xl font-bold text-rose-400" id="countdown-display">34天</div>
+                    <p class="text-sm opacity-60 mt-1">距离出发天数</p>
+                </div>
+                <div class="border-t border-stone-700 pt-4 mt-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm opacity-75">预估预算</span>
+                        <span class="text-xl font-bold">¥4,600+</span>
+                    </div>
+                    <p class="text-xs opacity-50 mt-1">单人/不含往返机票</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Itinerary -->
+        <section id="itinerary" class="bg-white rounded-2xl shadow-sm border border-stone-100 overflow-hidden">
+            <div class="p-6 border-b border-stone-100 bg-stone-50/50">
+                <h2 class="text-2xl font-bold text-stone-800 mb-2">📅 每日行程详情</h2>
+                <p class="text-stone-600">点击下方时间轴查看每日的详细安排、景点提示及推荐美食。</p>
+            </div>
+
+            <!-- City Tabs -->
+            <div class="flex border-b border-stone-200">
+                <button onclick="switchCity(&#39;shanghai&#39;)" id="tab-shanghai" class="flex-1 py-4 text-center font-medium text-stone-500 hover:bg-stone-50 transition-colors tab-active">
+                    🏙️ 上海篇 (Day 1-3)
+                </button>
+                <button onclick="switchCity(&#39;nanjing&#39;)" id="tab-nanjing" class="flex-1 py-4 text-center font-medium text-stone-500 hover:bg-stone-50 transition-colors">
+                    🏯 南京篇 (Day 4-7)
+                </button>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <!-- Shanghai Content -->
+                <div id="content-shanghai" class="relative space-y-8">
+                    <div class="timeline-line"></div>
+                    
+                    <!-- Day 1 -->
+                    <div class="relative pl-8 md:pl-12 group cursor-pointer" onclick="toggleDay(&#39;day1&#39;)">
+                        <div class="absolute left-0 w-8 h-8 bg-blue-100 rounded-full border-4 border-white shadow-sm flex items-center justify-center text-xs font-bold text-blue-600 z-10 group-hover:scale-110 transition-transform">D1</div>
+                        <div class="bg-white border border-stone-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-bold text-lg text-stone-800">2.13 抵达魔都，繁花初体验</h3>
+                                <span class="text-stone-400 transform transition-transform" id="arrow-day1">▼</span>
+                            </div>
+                            <div id="detail-day1" class="hidden mt-4 space-y-3 text-stone-600 border-t border-stone-100 pt-3">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <p><strong class="text-stone-800">📍 下午：</strong> 抵达上海虹桥，办理入住（推荐人民广场/南京东路）。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">🌆 傍晚：</strong> 南京路步行街，感受十里洋场。</p>
+                                    </div>
+                                    <div>
+                                        <p><strong class="text-stone-800">🌃 晚上：</strong> 外滩万国建筑群。🔥<span class="text-rose-600">Tips:</span> 坐2元轮渡（东金线）看夜景性价比最高。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">🍽️ 晚餐：</strong> 上海姥姥（本帮菜）或云南南路。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Day 2 -->
+                    <div class="relative pl-8 md:pl-12 group cursor-pointer" onclick="toggleDay(&#39;day2&#39;)">
+                        <div class="absolute left-0 w-8 h-8 bg-blue-100 rounded-full border-4 border-white shadow-sm flex items-center justify-center text-xs font-bold text-blue-600 z-10 group-hover:scale-110 transition-transform">D2</div>
+                        <div class="bg-white border border-stone-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-bold text-lg text-stone-800">2.14 情人节：经典地标与云端漫步</h3>
+                                <span class="text-stone-400 transform transition-transform" id="arrow-day2">▼</span>
+                            </div>
+                            <div id="detail-day2" class="hidden mt-4 space-y-3 text-stone-600 border-t border-stone-100 pt-3">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <p><strong class="text-stone-800">☀️ 上午：</strong> 陆家嘴三件套合影。俯瞰可选“上海中心大厦”。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">🏮 下午：</strong> 豫园 &amp; 城隍庙。必看豫园灯会尾巴！</p>
+                                    </div>
+                                    <div>
+                                        <p><strong class="text-stone-800">🍷 晚上：</strong> 新天地或巨鹿路。Bistro浪漫晚餐，感受小资情调。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Day 3 -->
+                    <div class="relative pl-8 md:pl-12 group cursor-pointer" onclick="toggleDay(&#39;day3&#39;)">
+                        <div class="absolute left-0 w-8 h-8 bg-blue-100 rounded-full border-4 border-white shadow-sm flex items-center justify-center text-xs font-bold text-blue-600 z-10 group-hover:scale-110 transition-transform">D3</div>
+                        <div class="bg-white border border-stone-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-bold text-lg text-stone-800">2.15 梧桐树下的Citywalk</h3>
+                                <span class="text-stone-400 transform transition-transform" id="arrow-day3">▼</span>
+                            </div>
+                            <div id="detail-day3" class="hidden mt-4 space-y-3 text-stone-600 border-t border-stone-100 pt-3">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <p><strong class="text-stone-800">🚶 上午：</strong> 武康大楼 -&gt; 安福路 -&gt; 乌鲁木齐中路。网红咖啡店打卡。</p>
+                                    </div>
+                                    <div>
+                                        <p><strong class="text-stone-800">🎨 下午：</strong> 上海博物馆（需预约）或 M50创意园。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">🧳 晚上：</strong> 收拾行李，准备次日转战南京。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nanjing Content -->
+                <div id="content-nanjing" class="hidden relative space-y-8">
+                    <div class="timeline-line"></div>
+                    
+                    <!-- Day 4 -->
+                    <div class="relative pl-8 md:pl-12 group cursor-pointer" onclick="toggleDay(&#39;day4&#39;)">
+                        <div class="absolute left-0 w-8 h-8 bg-rose-100 rounded-full border-4 border-white shadow-sm flex items-center justify-center text-xs font-bold text-rose-600 z-10 group-hover:scale-110 transition-transform">D4</div>
+                        <div class="bg-white border border-stone-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-bold text-lg text-stone-800">2.16 移步金陵，夜泊秦淮</h3>
+                                <span class="text-stone-400 transform transition-transform" id="arrow-day4">▼</span>
+                            </div>
+                            <div id="detail-day4" class="hidden mt-4 space-y-3 text-stone-600 border-t border-stone-100 pt-3">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <p><strong class="text-stone-800">🚄 上午：</strong> 高铁至南京（约1.5h）。入住新街口或夫子庙。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">🏛️ 下午：</strong> 总统府 &amp; 1912街区。看遍民国风云。</p>
+                                    </div>
+                                    <div>
+                                        <p><strong class="text-stone-800">🛶 晚上：</strong> 夫子庙秦淮风光带。必坐画舫夜游。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">🦆 晚餐：</strong> 奇芳阁或莲湖糕团店（鸭血粉丝、赤豆元宵）。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Day 5 -->
+                    <div class="relative pl-8 md:pl-12 group cursor-pointer" onclick="toggleDay(&#39;day5&#39;)">
+                        <div class="absolute left-0 w-8 h-8 bg-rose-100 rounded-full border-4 border-white shadow-sm flex items-center justify-center text-xs font-bold text-rose-600 z-10 group-hover:scale-110 transition-transform">D5</div>
+                        <div class="bg-white border border-stone-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-bold text-lg text-stone-800">2.17 钟山风雨，梅花盛开 (核心日)</h3>
+                                <span class="text-stone-400 transform transition-transform" id="arrow-day5">▼</span>
+                            </div>
+                            <div id="detail-day5" class="hidden mt-4 space-y-3 text-stone-600 border-t border-stone-100 pt-3">
+                                <p class="bg-rose-50 text-rose-700 p-2 rounded text-sm mb-2">🌸 重点：南京国际梅花节，四大赏梅胜地之首！</p>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <p><strong class="text-stone-800">💎 第一站：</strong> 美龄宫（远东第一别墅）。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">⛰️ 第二站：</strong> 中山陵（392级台阶，需预约）。</p>
+                                    </div>
+                                    <div>
+                                        <p><strong class="text-stone-800">🕊️ 第三站：</strong> 音乐台喂鸽子。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">🌺 第四站：</strong> 明孝陵 &amp; 梅花山。漫步最美石象路。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Day 6 -->
+                    <div class="relative pl-8 md:pl-12 group cursor-pointer" onclick="toggleDay(&#39;day6&#39;)">
+                        <div class="absolute left-0 w-8 h-8 bg-rose-100 rounded-full border-4 border-white shadow-sm flex items-center justify-center text-xs font-bold text-rose-600 z-10 group-hover:scale-110 transition-transform">D6</div>
+                        <div class="bg-white border border-stone-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-bold text-lg text-stone-800">2.18 铭记历史，古城寻味</h3>
+                                <span class="text-stone-400 transform transition-transform" id="arrow-day6">▼</span>
+                            </div>
+                            <div id="detail-day6" class="hidden mt-4 space-y-3 text-stone-600 border-t border-stone-100 pt-3">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <p><strong class="text-stone-800">🕯️ 上午：</strong> 侵华日军南京大屠杀遇难同胞纪念馆（需提前预约，周一闭馆）。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">🍜 中午：</strong> 科巷/三七八巷寻美食（草鸡蛋蛋糕、扒鸡）。</p>
+                                    </div>
+                                    <div>
+                                        <p><strong class="text-stone-800">🧱 下午：</strong> 南京城墙（台城段）或古鸡鸣寺求姻缘。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">🌅 傍晚：</strong> 玄武湖公园看日落。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Day 7 -->
+                    <div class="relative pl-8 md:pl-12 group cursor-pointer" onclick="toggleDay(&#39;day7&#39;)">
+                        <div class="absolute left-0 w-8 h-8 bg-rose-100 rounded-full border-4 border-white shadow-sm flex items-center justify-center text-xs font-bold text-rose-600 z-10 group-hover:scale-110 transition-transform">D7</div>
+                        <div class="bg-white border border-stone-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-center">
+                                <h3 class="font-bold text-lg text-stone-800">2.19 悠闲早茶，返程深圳</h3>
+                                <span class="text-stone-400 transform transition-transform" id="arrow-day7">▼</span>
+                            </div>
+                            <div id="detail-day7" class="hidden mt-4 space-y-3 text-stone-600 border-t border-stone-100 pt-3">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <p><strong class="text-stone-800">🥣 上午：</strong> 特色皮肚面（项记/易记）或南京大牌档早午餐。</p>
+                                    </div>
+                                    <div>
+                                        <p><strong class="text-stone-800">🌳 中午：</strong> 颐和路公馆区散步拍照。</p>
+                                        <p class="mt-2"><strong class="text-stone-800">✈️ 下午：</strong> 前往禄口机场，飞回深圳。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Essentials (Weather, Apps, Checklist) -->
+        <section id="essentials" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Weather & Chart -->
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+                <h3 class="text-xl font-bold text-stone-800 mb-4">🌦️ 天气与穿衣指南</h3>
+                <div class="flex items-center justify-between mb-4 bg-blue-50 p-3 rounded-lg">
+                    <div>
+                        <span class="block text-sm text-blue-600">江浙沪 2月中旬</span>
+                        <span class="block text-2xl font-bold text-blue-900">2℃ - 10℃</span>
+                        <span class="block text-xs text-blue-500">体感湿冷，比实际温度低</span>
+                    </div>
+                    <div class="text-3xl">🧥🧣</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="weatherChart" width="622" height="480" style="display: block; box-sizing: border-box; height: 320px; width: 414.7px;"></canvas>
+                </div>
+                <p class="text-xs text-stone-400 mt-2 text-center">*基于历史数据模拟的气温趋势</p>
+                <div class="mt-4 text-sm text-stone-600">
+                    <strong>推荐穿搭：</strong> 厚羽绒服/羊毛大衣 + 优衣库保暖内衣 + 围巾手套 + 舒适走路鞋。
+                </div>
+            </div>
+
+            <!-- Checklist & Apps -->
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6 flex flex-col">
+                <h3 class="text-xl font-bold text-stone-800 mb-4">🎒 行前核对清单</h3>
+                
+                <div class="flex-1 space-y-2 overflow-y-auto max-h-80 pr-2">
+                    <label class="flex items-center space-x-3 p-2 hover:bg-stone-50 rounded cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 text-rose-500 rounded border-stone-300 focus:ring-rose-500">
+                        <span>身份证、学生证 (如有)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-2 hover:bg-stone-50 rounded cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 text-rose-500 rounded border-stone-300 focus:ring-rose-500">
+                        <span>预约：南京博物院、中山陵</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-2 hover:bg-stone-50 rounded cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 text-rose-500 rounded border-stone-300 focus:ring-rose-500">
+                        <span>预约：大屠杀遇难同胞纪念馆</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-2 hover:bg-stone-50 rounded cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 text-rose-500 rounded border-stone-300 focus:ring-rose-500">
+                        <span>预约：上海博物馆 (如需)</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-2 hover:bg-stone-50 rounded cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 text-rose-500 rounded border-stone-300 focus:ring-rose-500">
+                        <span>购买往返机票 &amp; 中转高铁票</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-2 hover:bg-stone-50 rounded cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 text-rose-500 rounded border-stone-300 focus:ring-rose-500">
+                        <span>支付宝领取公交/地铁卡</span>
+                    </label>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-stone-100">
+                    <h4 class="text-sm font-bold text-stone-700 mb-2">📱 必备 APP</h4>
+                    <div class="flex gap-3">
+                        <div class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm">支付宝</div>
+                        <div class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm">12306</div>
+                        <div class="bg-green-100 text-green-700 px-3 py-1 rounded text-sm">微信</div>
+                        <div class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded text-sm">航旅纵横</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Budget & Food -->
+        <section id="budget" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Budget Analysis -->
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+                <h3 class="text-xl font-bold text-stone-800 mb-2">💰 预算预估 (单人)</h3>
+                <p class="text-sm text-stone-500 mb-6">总计约 ¥4,600 (不含深圳往返大交通)</p>
+                <div class="chart-container">
+                    <canvas id="budgetChart" width="622" height="480" style="display: block; box-sizing: border-box; height: 320px; width: 414.7px;"></canvas>
+                </div>
+                <div class="mt-4 grid grid-cols-3 gap-2 text-center text-sm">
+                    <div class="p-2 bg-amber-50 rounded">
+                        <div class="font-bold text-amber-700">¥2400</div>
+                        <div class="text-amber-600">住宿</div>
+                    </div>
+                    <div class="p-2 bg-emerald-50 rounded">
+                        <div class="font-bold text-emerald-700">¥1400</div>
+                        <div class="text-emerald-600">餐饮</div>
+                    </div>
+                    <div class="p-2 bg-blue-50 rounded">
+                        <div class="font-bold text-blue-700">¥800</div>
+                        <div class="text-blue-600">门票/交通</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Gallery -->
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6">
+                <h3 class="text-xl font-bold text-stone-800 mb-4">🍜 必吃美食图鉴</h3>
+                <div class="space-y-4 h-[380px] overflow-y-auto pr-2">
+                    <!-- Shanghai -->
+                    <div>
+                        <h4 class="text-sm font-bold text-stone-500 uppercase tracking-wider mb-2">上海 Shanghai</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-stone-50 p-3 rounded border border-stone-100 hover:border-rose-200 transition-colors">
+                                <div class="text-xl mb-1">🥟</div>
+                                <div class="font-bold text-sm">生煎包</div>
+                                <div class="text-xs text-stone-500">大壶春/小杨生煎</div>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded border border-stone-100 hover:border-rose-200 transition-colors">
+                                <div class="text-xl mb-1">🍖</div>
+                                <div class="font-bold text-sm">红烧肉</div>
+                                <div class="text-xs text-stone-500">浓油赤酱本帮菜</div>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded border border-stone-100 hover:border-rose-200 transition-colors">
+                                <div class="text-xl mb-1">🥩</div>
+                                <div class="font-bold text-sm">排骨年糕</div>
+                                <div class="text-xs text-stone-500">鲜得来</div>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded border border-stone-100 hover:border-rose-200 transition-colors">
+                                <div class="text-xl mb-1">🍜</div>
+                                <div class="font-bold text-sm">葱油拌面</div>
+                                <div class="text-xs text-stone-500">地道早餐</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Nanjing -->
+                    <div>
+                        <h4 class="text-sm font-bold text-stone-500 uppercase tracking-wider mb-2 mt-4">南京 Nanjing</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-stone-50 p-3 rounded border border-stone-100 hover:border-rose-200 transition-colors">
+                                <div class="text-xl mb-1">🦆</div>
+                                <div class="font-bold text-sm">盐水鸭/烤鸭</div>
+                                <div class="text-xs text-stone-500">金宏兴/章云板鸭</div>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded border border-stone-100 hover:border-rose-200 transition-colors">
+                                <div class="text-xl mb-1">🥣</div>
+                                <div class="font-bold text-sm">鸭血粉丝汤</div>
+                                <div class="text-xs text-stone-500">小潘记/叶新</div>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded border border-stone-100 hover:border-rose-200 transition-colors">
+                                <div class="text-xl mb-1">🧁</div>
+                                <div class="font-bold text-sm">梅花糕</div>
+                                <div class="text-xs text-stone-500">左师傅</div>
+                            </div>
+                            <div class="bg-stone-50 p-3 rounded border border-stone-100 hover:border-rose-200 transition-colors">
+                                <div class="text-xl mb-1">🍜</div>
+                                <div class="font-bold text-sm">皮肚面</div>
+                                <div class="text-xs text-stone-500">项记/易记</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-8 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <p class="mb-2">🎒 深圳出发 · 上海+南京七日游</p>
+            <p class="text-xs opacity-50">祝您旅途愉快！记得提前抢票哦。</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Interactions & State Management ---
+
+        // 1. Navigation Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 2. Countdown Timer
+        function updateCountdown() {
+            const tripDate = new Date('2026-02-13T00:00:00').getTime();
+            const now = new Date().getTime(); // Uses current system time
+            // For demo purposes, let's pretend today is Jan 1st 2026 if the date is passed or way off, 
+            // but for a real tool, real time is best. 
+            // Since the user asked for 2026, and we are likely in 2025 or 2024, the countdown will be accurate.
+            const distance = tripDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            
+            const display = document.getElementById('countdown-display');
+            if (distance < 0) {
+                display.innerText = "Enjoy!";
+                display.classList.add("text-green-500");
+            } else {
+                display.innerText = days + "天";
+            }
+        }
+        updateCountdown();
+
+        // 3. Tab Switching (City)
+        function switchCity(city) {
+            // Update Tab Styles
+            document.getElementById('tab-shanghai').classList.remove('tab-active', 'text-stone-800');
+            document.getElementById('tab-shanghai').classList.add('text-stone-500');
+            
+            document.getElementById('tab-nanjing').classList.remove('tab-active', 'text-stone-800');
+            document.getElementById('tab-nanjing').classList.add('text-stone-500');
+
+            document.getElementById('tab-' + city).classList.add('tab-active', 'text-stone-800');
+            document.getElementById('tab-' + city).classList.remove('text-stone-500');
+
+            // Update Content Visibility
+            if (city === 'shanghai') {
+                document.getElementById('content-shanghai').classList.remove('hidden');
+                document.getElementById('content-nanjing').classList.add('hidden');
+            } else {
+                document.getElementById('content-shanghai').classList.add('hidden');
+                document.getElementById('content-nanjing').classList.remove('hidden');
+            }
+        }
+
+        // 4. Day Detail Toggle
+        function toggleDay(dayId) {
+            const detailEl = document.getElementById('detail-' + dayId);
+            const arrowEl = document.getElementById('arrow-' + dayId);
+            
+            if (detailEl.classList.contains('hidden')) {
+                detailEl.classList.remove('hidden');
+                arrowEl.style.transform = 'rotate(180deg)';
+                // Optional: Close others? Let's keep multiple open for comparison.
+            } else {
+                detailEl.classList.add('hidden');
+                arrowEl.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // --- Charts Implementation ---
+
+        // Chart 1: Budget Doughnut Chart
+        const budgetCtx = document.getElementById('budgetChart').getContext('2d');
+        new Chart(budgetCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['住宿 (¥2400)', '餐饮 (¥1400)', '门票/交通 (¥800)'],
+                datasets: [{
+                    data: [2400, 1400, 800],
+                    backgroundColor: [
+                        '#fcd34d', // Amber (Accommodation)
+                        '#34d399', // Emerald (Food)
+                        '#60a5fa'  // Blue (Transport)
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { family: "'Noto Sans SC', sans-serif" } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) { label += ': '; }
+                                let value = context.raw;
+                                let total = context.chart._metasets[context.datasetIndex].total;
+                                let percentage = Math.round((value / total) * 100) + '%';
+                                return label + percentage;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Weather Trend Line Chart
+        const weatherCtx = document.getElementById('weatherChart').getContext('2d');
+        // Simulated data points oscillating between 2 and 10 degrees
+        new Chart(weatherCtx, {
+            type: 'line',
+            data: {
+                labels: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7'],
+                datasets: [
+                    {
+                        label: '最高气温 (°C)',
+                        data: [9, 10, 8, 9, 10, 8, 9],
+                        borderColor: '#fb7185', // Rose 400
+                        backgroundColor: '#fb7185',
+                        tension: 0.4
+                    },
+                    {
+                        label: '最低气温 (°C)',
+                        data: [3, 4, 2, 3, 4, 2, 3],
+                        borderColor: '#60a5fa', // Blue 400
+                        backgroundColor: '#60a5fa',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 0,
+                        max: 15,
+                        grid: { display: true, borderDash: [2, 4] }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { boxWidth: 10, usePointStyle: true }
+                    }
+                }
+            }
+        });
+
+    </script>
+
+</body></html>
